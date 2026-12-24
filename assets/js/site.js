@@ -36,30 +36,6 @@ for (var i = 0; i < revealEls.length; i++) io.observe(revealEls[i]);
 for (var j = 0; j < revealEls.length; j++) revealEls[j].classList.add('is-in');
 }
 }
-var hero = doc.querySelector('.hero');
-var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-if (hero && finePointer.matches && !reduceMotion.matches) {
-var tx = 0.5, ty = 0.5, cx = 0.5, cy = 0.5, raf = 0;
-var loop = function () {
-cx += (tx - cx) * 0.08;
-cy += (ty - cy) * 0.08;
-hero.style.setProperty('--px', cx.toFixed(4));
-hero.style.setProperty('--py', cy.toFixed(4));
-if (Math.abs(tx - cx) > 0.0008 || Math.abs(ty - cy) > 0.0008) {
-raf = window.requestAnimationFrame(loop);
-} else {
-raf = 0;
-}
-};
-var kick = function () { if (!raf) raf = window.requestAnimationFrame(loop); };
-hero.addEventListener('pointermove', function (e) {
-var r = hero.getBoundingClientRect();
-tx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-ty = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-kick();
-});
-hero.addEventListener('pointerleave', function () { tx = 0.5; ty = 0.5; kick(); });
-}
 var years = doc.querySelectorAll('[data-year]');
 var y = String(new Date().getFullYear());
 for (var k = 0; k < years.length; k++) years[k].textContent = y;

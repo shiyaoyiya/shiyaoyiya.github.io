@@ -55,7 +55,8 @@ assets/img/icon-*.png   两个应用的图标
 - 零外部依赖：无 CDN、无外链字体、无统计脚本
 - 首屏（不含截图）< 150 KB；整页含图 < 2.5 MB（胶片轴 120 帧 961 KB，接近视口才装入）
 - 手写 JS 总量 < 15 KB；动效只动 `transform / opacity`
-- 遵守 `prefers-reduced-motion`；跨页转场用 View Transitions API（不支持的浏览器直接跳转）
+- 遵守 `prefers-reduced-motion`
+- 性能红线（电脑端卡顿的教训，别再引回来）：**不用 `backdrop-filter`、不给大块元素加 `filter: blur()`、不做跟随指针的 blur 光晕 rAF、不注册跨文档 View Transitions**。玻璃感用半透明渐变 + 高光描边 + 阴影表现；跨页直接原生跳转
 
 ## 本地预览
 

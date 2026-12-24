@@ -18,12 +18,10 @@ body.theme-yizhen::before {
 
 .glass-dark {
   position: relative;
-  background: linear-gradient(162deg, rgba(255, 255, 255, 0.062) 0%, rgba(255, 255, 255, 0.022) 100%);
+  background: linear-gradient(162deg, rgba(255, 255, 255, 0.072) 0%, rgba(255, 255, 255, 0.03) 100%);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: var(--radius);
   box-shadow: 0 34px 64px -34px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
 }
 
 /* ---------- hero ---------- */
@@ -46,7 +44,7 @@ body.theme-yizhen::before {
 .yz-hero .link-arrow { color: #ffc800; }
 
 .yz-hero-art { position: relative; }
-.yz-hero-art::before { content: ""; position: absolute; inset: 6% 4% 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 200, 0, 0.22), transparent 72%); filter: blur(34px); z-index: 0; }
+.yz-hero-art::before { content: ""; position: absolute; inset: 4% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 200, 0, 0.2), rgba(255, 200, 0, 0.07) 44%, transparent 72%); z-index: 0; }
 .yz-hero-art .phone-stack { z-index: 1; aspect-ratio: 480 / 640; }
 
 /* film-perforation divider strip */
