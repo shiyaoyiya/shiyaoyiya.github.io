@@ -25,13 +25,31 @@ assets/img/icon-*.png   两个应用的图标
 
 两个详情页的版式一样：Hero →「上手流程」步骤带（真实截图 + 短句，纯静态）→ 功能亮点 → 数据/隐私说明 → 截图画廊 → 规格与技术 → 更新日志 → 底部 CTA。站上没有任何模拟 App 界面的控件，展示出来的都是实拍截图。
 
+## APK 下载走国内服务器
+
+站内所有「下载 APK」主按钮指向自家云服务器的镜像，GitHub Releases 作为备用线路保留在详情页（Hero 的「GitHub 备用下载」和底部 CTA 的「改用 GitHub 下载」）。
+
+| 应用 | 站内下载（主） | 备用（GitHub Release） |
+| --- | --- | --- |
+| FitNote | `http://47.106.64.79:5303/apk/fitnote-v1.0.0.apk` | `https://github.com/shiyaoyiya/FitNote-Android/releases/download/v1.0.0/FitNote-v1.0.0.apk` |
+| 一帧 | `http://47.106.64.79:5303/apk/yizhen-v1.1.0.apk` | `https://github.com/shiyaoyiya/Yizhen/releases/download/v1.1.0/yizhen-v1.1.0.apk` |
+
+服务器侧（47.106.64.79）：
+
+- 文件放在 `/opt/shiyaoyiya/apk/`（权限 644），与两个文件同名；`sha256sum` 必须和 GitHub Release 资产的 digest 一致。
+- nginx 在 `/etc/nginx/sites-enabled/fitnote` 的 5303 站点里加了 `location /apk/ { alias /opt/shiyaoyiya/apk/; ... }`，返回 `application/vnd.android.package-archive`，`Cache-Control: public, max-age=86400`。改完配置记得 `nginx -t && nginx -s reload`；备份文件不要留在 `sites-enabled/` 里（会被当成站点加载）。
+- 不要动 `/opt/fitnote/update/` 和 `update.json`——那是 FitNote App 内检查更新用的目录（`/fitnote/` 路径）。
+- 服务器出口带宽约 5 Mbps（实测 ~0.7 MB/s，8 MB 的包约 12 秒）；GitHub 在部分地区会慢或断流，所以两条线路都保留。
+
 ## 发新版时改哪里
 
 站内所有版本号、大小、下载链接目前都是**手写**的，发新版时全局搜索旧版本号逐处替换：
 
-1. **下载链接**（`releases/download/<tag>/<asset>`）——
-   - `index.html`：两张应用卡的主下载按钮
-   - `fitnote/index.html`、`yizhen/index.html`：顶栏「下载 APK」、Hero 主按钮、底部 CTA 主按钮
+1. **下载链接**——
+   - 把新 APK 先发到 GitHub Release，再把同一个文件传到服务器 `/opt/shiyaoyiya/apk/<应用>-v<版本>.apk` 并核对 sha256
+   - 主按钮换成新的服务器地址：`index.html` 两张应用卡、详情页顶栏「下载 APK」、Hero 主按钮、底部 CTA 主按钮
+   - 备用线路换成新的 GitHub 资产地址：详情页 Hero 的「GitHub 备用下载」、底部 CTA 的「改用 GitHub 下载」
+   - 底部 CTA 下方 `.fine` 里写的文件名（`FitNote-vX.Y.Z.apk` / `yizhen-vX.Y.Z.apk`）同步改
 2. **版本 / 大小 / 系统要求**——
    - 各页 Hero 的 `chips`、下载按钮里的 `.btn-meta`、规格卡片里的「版本 / 发布日期 / 安装包」、页脚版本行
    - 首页应用卡的 `.btn-meta` 与 `.app-req`
