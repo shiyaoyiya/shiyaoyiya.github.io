@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>一帧 Yizhen · 视频原生取帧，帧帧精准</title>
+  <meta name="description" content="一帧是一款安卓视频取帧应用：拖动胶片轴逐帧挑选，支持 8K 到 1080 两档导出，统一 JPEG 质量 95，没有网络权限，全程本地处理。v1.1.0 直接下载 APK。">
+  <meta name="theme-color" content="#0b0a08">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://shiyaoyiya.github.io/yizhen/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="shiyaoyiya">
+  <meta property="og:title" content="一帧 Yizhen · 视频原生取帧，帧帧精准">
+  <meta property="og:description" content="在手机上把视频拆到每一帧：拖胶片轴挑帧、预览实时跟帧，1080 与原生两档导出，无网络权限。">
+  <meta property="og:url" content="https://shiyaoyiya.github.io/yizhen/">
+  <meta property="og:image" content="https://shiyaoyiya.github.io/assets/img/og-yizhen.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://shiyaoyiya.github.io/assets/img/og-yizhen.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/yizhen.css">
+</head>
+<body class="theme-yizhen">
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="dotgrid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="shiyaoyiya 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        shiyaoyiya
+      </a>
+      <div class="header-tools">
+        <nav class="nav" aria-label="主导航">
+          <a class="nav-link" href="/">首页</a>
+          <a class="nav-link" href="/fitnote/">FitNote</a>
+          <a class="nav-link nav-link--ext" href="https://github.com/shiyaoyiya/Yizhen" target="_blank" rel="noopener">GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </nav>
+        <a class="header-cta" href="https://github.com/shiyaoyiya/Yizhen/releases/download/v1.1.0/yizhen-v1.1.0.apk">下载 APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="yz-hero" aria-labelledby="yz-title">
+      <div class="wrap split">
+        <div class="yz-hero-copy">
+          <div class="app-badge" data-reveal>
+            <img src="/assets/img/icon-yizhen.png" width="38" height="38" alt="">
+            一帧 <span class="badge-ver">v1.1.0</span>
+          </div>
+          <div class="hero-title-row" data-reveal style="--i:1">
+            <h1 id="yz-title">一帧</h1>
+            <span class="title-latin" aria-hidden="true">YIZHEN</span>
+          </div>
+          <p class="tagline" data-reveal style="--i:2">视频原生取帧，帧帧精准。</p>
+          <p class="lead" data-reveal style="--i:3">在手机上把视频拆到每一帧：拖一下胶片轴挑帧，预览窗口实时跟着帧走；选好就用 1080 或原生分辨率存成一张 JPG。从 8K 到竖屏小片，全程在这台手机上完成。</p>
+          <div class="hero-chips chips" data-reveal style="--i:4">
+            <span class="chip chip--accent"><span class="chip-dot" aria-hidden="true"></span>v1.1.0 正式版</span>
+            <span class="chip">7.7 MB</span>
+            <span class="chip">Android 8.0+</span>
+            <span class="chip">不申请网络权限</span>
+          </div>
+          <div class="hero-actions" data-reveal style="--i:5">
+            <a class="btn btn--amber btn--lg" href="https://github.com/shiyaoyiya/Yizhen/releases/download/v1.1.0/yizhen-v1.1.0.apk" data-download="yizhen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+              下载 APK<span class="btn-meta">v1.1.0 · 7.7 MB</span>
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/shiyaoyiya/Yizhen" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              源码仓库
+            </a>
+            <a class="link-arrow" href="https://github.com/shiyaoyiya/Yizhen/releases/tag/v1.1.0" target="_blank" rel="noopener">完整发布说明 →</a>
+          </div>
+          <p class="hero-note" data-reveal style="--i:6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <span>没有申请网络权限，不是「承诺不上传」，而是系统层面就没有联网的能力；界面仅简体中文。</span>
+          </p>
+        </div>
+        <div class="yz-hero-art" data-reveal style="--i:2">
+          <div class="phone-stack">
+            <figure class="phone ps-left" aria-label="一帧 4K 工作台截图">
+              <div class="phone-screen"><img src="/assets/img/shots/yizhen-2.webp" width="900" height="2000" alt="一帧工作台：4K 视频与胶片轴" fetchpriority="high" decoding="async"></div>
+              <span class="phone-island" aria-hidden="true"></span>
+            </figure>
+            <figure class="phone ps-main" aria-label="一帧保存原生档截图">
+              <div class="phone-screen"><img src="/assets/img/shots/yizhen-3.webp" width="900" height="2000" alt="一帧：定位到第 30 帧并保存原生档" fetchpriority="high" decoding="async"></div>
+              <span class="phone-island" aria-hidden="true"></span>
+            </figure>
+            <figure class="phone ps-right" aria-label="一帧竖屏视频截图">
+              <div class="phone-screen"><img src="/assets/img/shots/yizhen-5.webp" width="900" height="2000" alt="一帧：1080×1920 竖屏片源" fetchpriority="high" decoding="async"></div>
+              <span class="phone-island" aria-hidden="true"></span>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 招牌交互：胶片轴 -->
+    <section class="section section--tight" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <header class="sec-head sec-head--center" data-reveal>
+          <p class="kicker">INTERACTIVE</p>
+          <h2 class="sec-title" id="demo-title">拖一下，把 120 帧拿在手里</h2>
+          <p class="sec-lead">这是从一帧的 30 fps 测试片源里逐帧抽出来的 120 张真实画面，画面上烧录的 F0、F1… 就是帧号。按住胶片条左右拖，或用滚轮、方向键逐帧走；双击胶片条，在 5.0× 与 12.0× 之间切换倍率。</p>
+        </header>
+
+        <div class="yz-demo" data-yz-demo data-ready="false" data-frames="/assets/img/frames/" data-reveal>
+          <div class="yz-stage">
+            <div class="yz-preview">
+              <img class="yz-preview-img" src="/assets/img/frames/f000.webp" width="640" height="360" alt="第 1 帧画面（F0）" decoding="async">
+              <div class="yz-hud" aria-hidden="true">
+                <span class="yz-frame-no">F0</span>
+                <span class="yz-zoom">5.0×</span>
+              </div>
+              <div class="yz-meta" aria-hidden="true">
+                <span class="yz-tc">00:00:00:00</span>
+                <span class="yz-count">第 1 帧 / 共 120 帧</span>
+              </div>
+              <div class="yz-loading">正在装入胶片…</div>
+            </div>
+            <div class="yz-track" role="slider" tabindex="0" aria-label="胶片轴：拖动或按方向键逐帧查看" aria-valuemin="1" aria-valuemax="120" aria-valuenow="1" aria-valuetext="F0，00:00:00:00">
+              <div class="yz-strip" aria-hidden="true"></div>
+              <div class="yz-cursor" aria-hidden="true"></div>
+            </div>
+            <p class="yz-help">
+              <span>拖动 / 滚轮 / <kbd>←</kbd> <kbd>→</kbd> 逐帧</span>
+              <span>双击胶片条切到 12.0×</span>
+              <span><kbd>Home</kbd> <kbd>End</kbd> 跳到首尾</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap" aria-hidden="true"><div class="film-strip-deco"></div></div>
+
+    <!-- 功能亮点 -->
+    <section class="section section--tight" aria-label="功能亮点">
+      <div class="wrap">
+        <article class="yz-feature">
+          <div class="feature-copy" data-reveal>
+            <p class="kicker">FRAME-ACCURATE</p>
+            <h3>原生帧，不是「大概那一帧」</h3>
+            <p>选完视频立刻进入工作台：后台一边构建精确的 PTS 索引并缓存，画面已经可以看了；保存前会自动等索引完成，最终落到离时间线最近的那一帧真帧。</p>
+            <ul class="ticks">
+              <li>帧精度匹配最近 PTS 的真帧，跳转和导出都按同一套索引走</li>
+              <li>−1 秒 / +1 秒 按秒步进，内部仍然按 PTS 找最近真帧；长按可以连续快进</li>
+              <li>越界会自动夹到首帧或尾帧，不会卡住</li>
+            </ul>
+          </div>
+          <div class="feature-media" data-reveal style="--i:1">
+            <figure class="phone">
+              <div class="phone-screen"><img src="/assets/img/shots/yizhen-2.webp" width="900" height="2000" alt="一帧 4K 工作台：胶片轴拖到 F5" loading="lazy" decoding="async"></div>
+              <span class="phone-island" aria-hidden="true"></span>
+            </figure>
+          </div>
+        </article>
+
+        <article class="yz-feature yz-feature--flip">
+          <div class="feature-copy" data-reveal>
+            <p class="kicker">FILMSTRIP</p>
+            <h3>胶片轴才是主角</h3>
+            <p>取帧游标固定在屏幕中间，拖动胶片条，上面的预览窗口实时跟着帧走。倍率会按视频帧率自动匹配，想细看哪一帧，双击胶片轴就能放大挑。</p>
+            <ul class="ticks">
+              <li>游标始终居中，手指往左往右都是在「推片」</li>
+              <li>自动按帧率匹配缩放：30 fps 对应 5.0×，60 fps 对应 2.5×</li>
+              <li>双击在自动倍率与 12.0× 最大倍率之间切换，缩放后拖动精度同步变化</li>
+            </ul>
+          </div>
+          <div class="feature-media" data-reveal style="--i:1">
+            <figure class="phone phone--tilt">
+              <div class="phone-screen"><img src="/assets/img/shots/yizhen-4.webp" width="900" height="2000" alt="一帧：双击胶片轴切到 12.0× 最大倍率" loading="lazy" decoding="async"></div>
+              <span class="phone-island" aria-hidden="true"></span>
+            </figure>
+          </div>
+        </article>
+
+        <article class="yz-feature">
+          <div class="feature-copy" data-reveal>
+            <p class="kicker">EXPORT</p>
+            <h3>两档导出，都快</h3>
+            <p>同一帧可以按 1080 档或原生档保存成 JPG。1080 档按短边 1080 等比缩放、源不足 1080 时不放大；原生档按解码器原始像素输出，8K 及以上不设上限。</p>
+            <ul class="ticks">
+              <li>统一 JPEG 质量 95、SDR；保存到相册 <b>Pictures/一帧</b>，同名自动编号</li>
+              <li>常驻硬件解码器，YUV 域多线程降采样，保存始终最高优先级</li>
+            </ul>
+            <div class="metric-row">
+              <div class="metric"><b>38–46 ms</b><span>8K 保存 1080 档（提速前约 1991 ms）</span></div>
+              <div class="metric"><b>78–83 ms</b><span>8K 保存原生档（提速前约 1377 ms）</span></div>
+              <div class="metric"><b>14–24 ms</b><span>4K 保存 1080 档</span></div>
+              <div class="metric"><b>19–22 ms</b><span>4K 保存原生档</span></div>
+            </div>
+          </div>
+          <div class="feature-media" data-reveal style="--i:1">
+            <figure class="phone">
+              <div class="phone-screen"><img src="/assets/img/shots/yizhen-3.webp" width="900" height="2000" alt="一帧：第 30 帧已保存到相册" loading="lazy" decoding="async"></div>
+              <span class="phone-island" aria-hidden="true"></span>
+            </figure>
+          </div>
+        </article>
+
+        <article class="yz-feature yz-feature--flip">
+          <div class="feature-copy" data-reveal>
+            <p class="kicker">FORMATS</p>
+            <h3>横的竖的，什么片源都能读</h3>
+            <p>手机相册里的、网盘里下回来的、相机拍的竖屏视频，选进来就能取帧。容器、编码、分辨率和旋转信息都会自动识别，片源规格直接列在工作台顶部。</p>
+            <ul class="ticks">
+              <li>容器：MP4 / MOV / MKV / WebM / TS / 3GP</li>
+              <li>编码：H.264 / H.265 / VP8 / VP9 / AV1</li>
+              <li>自动识别旋转、竖屏与 HDR；HDR 片源统一转成 SDR 导出</li>
+            </ul>
+          </div>
+          <div class="feature-media" data-reveal style="--i:1">
+            <figure class="phone phone--tilt">
+              <div class="phone-screen"><img src="/assets/img/shots/yizhen-5.webp" width="900" height="2000" alt="一帧：竖屏 1080×1920 视频工作台" loading="lazy" decoding="async"></div>
+              <span class="phone-island" aria-hidden="true"></span>
+            </figure>
+          </div>
+        </article>
+
+        <div class="glass-dark yz-callout" data-reveal>
+          <div class="yz-callout-head">
+            <p class="kicker">OFFLINE BY DESIGN</p>
+            <h3>一个没有网络权限的应用</h3>
+            <p>一帧的 AndroidManifest 里没有申请 INTERNET 权限——不是「承诺不上传」，而是系统层面就没有联网的能力。所有解码、取帧和保存都在这台手机上完成，界面只有简体中文。</p>
+          </div>
+          <div class="yz-callout-grid">
+            <div class="yz-callout-item">
+              <span class="ci-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M4 4l16 16"/></svg></span>
+              <h4>无网络权限</h4>
+              <p>没有开屏广告，没有账号，也没有任何联网请求的空间。</p>
+            </div>
+            <div class="yz-callout-item">
+              <span class="ci-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4-2.5-4-2.5z"/></svg></span>
+              <h4>全程本地处理</h4>
+              <p>硬件解码器常驻工作台；保存时直接从解码缓冲拿到原始像素。</p>
+            </div>
+            <div class="yz-callout-item">
+              <span class="ci-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 3.5 3.5L16 12l4 4"/></svg></span>
+              <h4>只写进相册</h4>
+              <p>保存到 Pictures/一帧；重名自动编号，不会覆盖你已有的图片。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 截图画廊 -->
+    <section class="section section--tight yz-gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">SCREENSHOTS</p>
+          <h2 class="sec-title" id="gallery-title">截图</h2>
+          <p class="sec-lead">全部来自 v1.1.0 正式版在 1080×2400 模拟器上的实拍；片源是一帧自带的工程测试片，画面上的 F0 / F5 / F29 就是真实帧号。</p>
+        </header>
+        <div class="gallery-track">
+          <figure class="gallery-item" data-reveal style="--i:0">
+            <div class="phone"><div class="phone-screen"><img src="/assets/img/shots/yizhen-1.webp" width="900" height="2000" alt="一帧首页" loading="lazy" decoding="async"></div><span class="phone-island" aria-hidden="true"></span></div>
+            <figcaption>首页：一份说明，一个按钮</figcaption>
+          </figure>
+          <figure class="gallery-item" data-reveal style="--i:1">
+            <div class="phone"><div class="phone-screen"><img src="/assets/img/shots/yizhen-2.webp" width="900" height="2000" alt="一帧 4K 工作台：拖到 F5" loading="lazy" decoding="async"></div><span class="phone-island" aria-hidden="true"></span></div>
+            <figcaption>4K 片源：拖到 F5，时间码同步</figcaption>
+          </figure>
+          <figure class="gallery-item" data-reveal style="--i:2">
+            <div class="phone"><div class="phone-screen"><img src="/assets/img/shots/yizhen-3.webp" width="900" height="2000" alt="一帧：第 30 帧已保存" loading="lazy" decoding="async"></div><span class="phone-island" aria-hidden="true"></span></div>
+            <figcaption>定位第 30 帧，原生档保存成功</figcaption>
+          </figure>
+          <figure class="gallery-item" data-reveal style="--i:3">
+            <div class="phone"><div class="phone-screen"><img src="/assets/img/shots/yizhen-4.webp" width="900" height="2000" alt="一帧：12.0× 最大倍率" loading="lazy" decoding="async"></div><span class="phone-island" aria-hidden="true"></span></div>
+            <figcaption>双击胶片轴：12.0× 最大倍率</figcaption>
+          </figure>
+          <figure class="gallery-item" data-reveal style="--i:4">
+            <div class="phone"><div class="phone-screen"><img src="/assets/img/shots/yizhen-5.webp" width="900" height="2000" alt="一帧：竖屏 1080×1920 片源" loading="lazy" decoding="async"></div><span class="phone-island" aria-hidden="true"></span></div>
+            <figcaption>竖屏 1080×1920：一样逐帧</figcaption>
+          </figure>
+          <figure class="gallery-item" data-reveal style="--i:5">
+            <div class="phone"><div class="phone-screen"><img src="/assets/img/shots/yizhen-6.webp" width="900" height="2000" alt="一帧 4K 工作台初始画面" loading="lazy" decoding="async"></div><span class="phone-island" aria-hidden="true"></span></div>
+            <figcaption>4K 片源：规格与两档导出</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 规格与技术 -->
+    <section class="section section--tight" aria-labelledby="specs-title">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">SPECS</p>
+          <h2 class="sec-title" id="specs-title">规格与技术</h2>
+        </header>
+        <div class="yz-specs-grid">
+          <div class="glass-dark yz-spec-card" data-reveal style="--i:0">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M11 18h2"/></svg>应用信息</h3>
+            <dl class="yz-spec-list">
+              <div><dt>版本</dt><dd>v1.1.0 正式版</dd></div>
+              <div><dt>发布日期</dt><dd>2026-12-23</dd></div>
+              <div><dt>安装包</dt><dd>7.7 MB · <span class="mono">yizhen-v1.1.0.apk</span></dd></div>
+              <div><dt>包名</dt><dd><span class="mono">com.yizhen.frame</span></dd></div>
+              <div><dt>最低系统</dt><dd>Android 8.0（API 26）</dd></div>
+              <div><dt>界面语言</dt><dd>简体中文</dd></div>
+              <div><dt>网络权限</dt><dd>未申请（清单中没有 INTERNET 权限）</dd></div>
+            </dl>
+          </div>
+          <div class="glass-dark yz-spec-card" data-reveal style="--i:1">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg>技术与隐私</h3>
+            <dl class="yz-spec-list">
+              <div><dt>技术栈</dt><dd>Kotlin · Jetpack Compose · Media3 / MediaCodec</dd></div>
+              <div><dt>导出格式</dt><dd>JPG（JPEG 质量 95）· 统一 SDR</dd></div>
+              <div><dt>两档规格</dt><dd>1080 档按短边 1080 等比缩放、不放大；原生档按原始像素，8K 及以上不设上限</dd></div>
+              <div><dt>保存位置</dt><dd>相册 <span class="mono">Pictures/一帧</span>，同名自动编号</dd></div>
+              <div><dt>源码</dt><dd><a href="https://github.com/shiyaoyiya/Yizhen" target="_blank" rel="noopener">github.com/shiyaoyiya/Yizhen</a></dd></div>
+              <div><dt>发布说明</dt><dd><a href="https://github.com/shiyaoyiya/Yizhen/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0 Release Notes</a></dd></div>
+            </dl>
+            <div class="spec-foot chips" style="margin-top:16px">
+              <a class="link-arrow" href="https://github.com/shiyaoyiya/Yizhen" target="_blank" rel="noopener">源码仓库 →</a>
+              <a class="link-arrow" href="https://github.com/shiyaoyiya/Yizhen/releases" target="_blank" rel="noopener">全部版本 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 更新日志 -->
+    <section class="section section--tight" aria-labelledby="log-title">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">CHANGELOG</p>
+          <h2 class="sec-title" id="log-title">更新日志</h2>
+        </header>
+        <div class="glass-dark yz-changelog" data-reveal>
+          <div class="yz-changelog-head">
+            <span class="ver">v1.1.0</span>
+            <h3>性能与交互优化</h3>
+            <time datetime="2026-12-23">2026-12-23</time>
+          </div>
+          <ul>
+            <li><b>选完视频立刻进工作台</b>：后台构建精确 PTS 索引并缓存，保存前自动等索引完成。</li>
+            <li><b>导出大幅提速</b>：8K 保存 1080 档从约 1991 ms 降到 38–46 ms，原生档从约 1377 ms 降到 78–83 ms；4K 两档都在 24 ms 以内（同机同片源实测）。</li>
+            <li><b>步进改成按秒跳</b>：−1 秒 / +1 秒 按 PTS 找最近真帧，支持长按连续步进，越界自动夹到首尾。</li>
+            <li><b>返回更顺</b>：工作台里按系统返回，回到选择视频页，而不是直接退出应用。</li>
+          </ul>
+          <div class="yz-changelog-foot">
+            <a class="link-arrow" href="https://github.com/shiyaoyiya/Yizhen/releases/tag/v1.1.0" target="_blank" rel="noopener">查看完整发布说明 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部 CTA -->
+    <section class="section section--tight" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="glass-dark yz-cta" data-reveal>
+          <h2 id="cta-title">选一帧，带走它</h2>
+          <p>v1.1.0 正式版 · 7.7 MB · 需要 Android 8.0 及以上。安装包直接来自 GitHub Release，没有网络权限，装上就能离线用。</p>
+          <div class="hero-actions">
+            <a class="btn btn--amber btn--lg" href="https://github.com/shiyaoyiya/Yizhen/releases/download/v1.1.0/yizhen-v1.1.0.apk" data-download="yizhen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+              下载一帧<span class="btn-meta">v1.1.0 · 7.7 MB</span>
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/shiyaoyiya/Yizhen/releases" target="_blank" rel="noopener">在 Releases 里选择附件</a>
+          </div>
+          <p class="fine">若浏览器没有开始下载，请前往 Releases 页面手动下载 <span class="mono">yizhen-v1.1.0.apk</span>。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span>shiyaoyiya</a>
+      <nav class="footer-links" aria-label="页脚链接">
+        <a href="/">首页</a>
+        <a href="/fitnote/">FitNote</a>
+        <a href="https://github.com/shiyaoyiya" target="_blank" rel="noopener">GitHub 主页</a>
+        <a href="https://github.com/shiyaoyiya/Yizhen" target="_blank" rel="noopener">一帧仓库</a>
+        <a href="https://github.com/shiyaoyiya/Yizhen/releases" target="_blank" rel="noopener">Releases</a>
+      </nav>
+      <div class="footer-note">
+        <span>© <span data-year>2026</span> shiyaoyiya · 一帧 v1.1.0</span>
+        <span>静态托管于 GitHub Pages · 无统计 · 无追踪</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/yizhen-demo.js" defer></script>
+</body>
+</html>
