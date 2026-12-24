@@ -100,40 +100,49 @@
       </div>
     </section>
 
-    <!-- 招牌交互：胶片轴 -->
-    <section class="section section--tight" id="demo" aria-labelledby="demo-title">
+    <!-- 上手流程 -->
+    <section class="section section--tight" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <header class="sec-head sec-head--center" data-reveal>
-          <p class="kicker">INTERACTIVE</p>
-          <h2 class="sec-title" id="demo-title">拖一下，把 120 帧拿在手里</h2>
-          <p class="sec-lead">这是从一帧的 30 fps 测试片源里逐帧抽出来的 120 张真实画面，画面上烧录的 F0、F1… 就是帧号。按住胶片条左右拖，或用滚轮、方向键逐帧走；双击胶片条，在 5.0× 与 12.0× 之间切换倍率。</p>
+          <p class="kicker">HOW IT WORKS</p>
+          <h2 class="sec-title" id="how-title">三步，把一帧带走</h2>
+          <p class="sec-lead">选片、挑帧、保存，三步就结束了；下面是 v1.1.0 的三张实拍截图。</p>
         </header>
-
-        <div class="yz-demo" data-yz-demo data-ready="false" data-frames="/assets/img/frames/" data-reveal>
-          <div class="yz-stage">
-            <div class="yz-preview">
-              <img class="yz-preview-img" src="/assets/img/frames/f000.webp" width="640" height="360" alt="第 1 帧画面（F0）" decoding="async">
-              <div class="yz-hud" aria-hidden="true">
-                <span class="yz-frame-no">F0</span>
-                <span class="yz-zoom">5.0×</span>
-              </div>
-              <div class="yz-meta" aria-hidden="true">
-                <span class="yz-tc">00:00:00:00</span>
-                <span class="yz-count">第 1 帧 / 共 120 帧</span>
-              </div>
-              <div class="yz-loading">正在装入胶片…</div>
+        <ol class="flow">
+          <li class="flow-step glass-dark" data-reveal style="--i:0">
+            <div class="flow-art">
+              <figure class="phone">
+                <div class="phone-screen"><img src="/assets/img/shots/yizhen-1.webp" width="900" height="2000" alt="一帧首页：选择视频" loading="lazy" decoding="async"></div>
+                <span class="phone-island" aria-hidden="true"></span>
+              </figure>
             </div>
-            <div class="yz-track" role="slider" tabindex="0" aria-label="胶片轴：拖动或按方向键逐帧查看" aria-valuemin="1" aria-valuemax="120" aria-valuenow="1" aria-valuetext="F0，00:00:00:00">
-              <div class="yz-strip" aria-hidden="true"></div>
-              <div class="yz-cursor" aria-hidden="true"></div>
+            <span class="flow-no">01</span>
+            <h3>选一段视频</h3>
+            <p>从相册或文件里挑一个视频，支持 MP4 / MOV / MKV / WebM / TS / 3GP；选完立刻进入工作台，片源规格列在顶部。</p>
+          </li>
+          <li class="flow-step glass-dark" data-reveal style="--i:1">
+            <div class="flow-art">
+              <figure class="phone">
+                <div class="phone-screen"><img src="/assets/img/shots/yizhen-2.webp" width="900" height="2000" alt="一帧工作台：拖胶片轴定位到 F5" loading="lazy" decoding="async"></div>
+                <span class="phone-island" aria-hidden="true"></span>
+              </figure>
             </div>
-            <p class="yz-help">
-              <span>拖动 / 滚轮 / <kbd>←</kbd> <kbd>→</kbd> 逐帧</span>
-              <span>双击胶片条切到 12.0×</span>
-              <span><kbd>Home</kbd> <kbd>End</kbd> 跳到首尾</span>
-            </p>
-          </div>
-        </div>
+            <span class="flow-no">02</span>
+            <h3>拖胶片轴，逐帧挑</h3>
+            <p>游标固定在屏幕中间，往左往右推片，预览、帧号和时码实时跟着走；想细挑就双击放大到 12.0×，或用 −1 秒 / +1 秒 找最近的真帧。</p>
+          </li>
+          <li class="flow-step glass-dark" data-reveal style="--i:2">
+            <div class="flow-art">
+              <figure class="phone">
+                <div class="phone-screen"><img src="/assets/img/shots/yizhen-3.webp" width="900" height="2000" alt="一帧：第 30 帧已保存到相册" loading="lazy" decoding="async"></div>
+                <span class="phone-island" aria-hidden="true"></span>
+              </figure>
+            </div>
+            <span class="flow-no">03</span>
+            <h3>选档保存到相册</h3>
+            <p>「保存 1080」按短边 1080 等比缩放、「保存 原生」按原始像素输出；JPG 存进相册 Pictures/一帧，同名自动编号。</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -389,6 +398,5 @@
   </footer>
 
   <script src="/assets/js/site.js" defer></script>
-  <script src="/assets/js/yizhen-demo.js" defer></script>
 </body>
 </html>

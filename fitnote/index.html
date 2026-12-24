@@ -96,39 +96,60 @@
       </div>
     </section>
 
-    <!-- 招牌交互：液态玻璃底栏 -->
-    <section class="section section--tight" id="demo" aria-labelledby="demo-title">
+    <!-- 上手流程 -->
+    <section class="section section--tight" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <header class="sec-head sec-head--center" data-reveal>
-          <p class="kicker">INTERACTIVE</p>
-          <h2 class="sec-title" id="demo-title">摸一下 FitNote 的液态玻璃底栏</h2>
-          <p class="sec-lead">点下面的页签，玻璃指示器会用弹簧跟过去，面板里是该页真实的 App 截图；上面还能切换浅色 / 深色玻璃，看看同一套底栏在暗色背景下的样子。</p>
+          <p class="kicker">HOW IT WORKS</p>
+          <h2 class="sec-title" id="how-title">一次训练，四步走完</h2>
+          <p class="sec-lead">从挑一套模板到练完看统计，下面每一步都是 v1.0.0 的真实界面截图。</p>
         </header>
-
-        <div class="fd-wrap" data-fd-demo data-reveal>
-          <div class="fd-controls" role="group" aria-label="外壳玻璃配色">
-            <button type="button" data-theme="light" aria-pressed="true">浅色玻璃</button>
-            <button type="button" data-theme="dark" aria-pressed="false">深色玻璃</button>
-          </div>
-          <div class="fd-stage" data-theme="light">
-            <div class="fd-phone">
-              <div class="fd-screens">
-                <img class="is-active" src="/assets/img/shots/fitnote-1.webp" width="900" height="2000" alt="FitNote 日历页截图" loading="lazy" decoding="async">
-                <img src="/assets/img/shots/fitnote-5.webp" width="900" height="2000" alt="FitNote 模板页截图" loading="lazy" decoding="async">
-                <img src="/assets/img/shots/fitnote-6.webp" width="900" height="2000" alt="FitNote 动作库截图" loading="lazy" decoding="async">
-                <img src="/assets/img/shots/fitnote-4.webp" width="900" height="2000" alt="FitNote 训练统计截图" loading="lazy" decoding="async">
-              </div>
-              <div class="fd-dock" role="tablist" aria-label="FitNote 页面">
-                <span class="fd-indicator" aria-hidden="true"></span>
-                <button type="button" role="tab" id="fd-tab-0" aria-selected="true" tabindex="0">日历</button>
-                <button type="button" role="tab" id="fd-tab-1" aria-selected="false" tabindex="-1">模板</button>
-                <button type="button" role="tab" id="fd-tab-2" aria-selected="false" tabindex="-1">动作</button>
-                <button type="button" role="tab" id="fd-tab-3" aria-selected="false" tabindex="-1">统计</button>
-              </div>
+        <ol class="flow">
+          <li class="flow-step glass" data-reveal style="--i:0">
+            <div class="flow-art">
+              <figure class="phone">
+                <div class="phone-screen"><img src="/assets/img/shots/fitnote-5.webp" width="900" height="2000" alt="FitNote 模板中心：推 / 拉 / 腿三套模板" loading="lazy" decoding="async"></div>
+                <span class="phone-island" aria-hidden="true"></span>
+              </figure>
             </div>
-          </div>
-          <p class="fd-caption" aria-live="polite" data-caps="<b>日历</b>：今天练什么、哪天真练了，一眼看清|<b>模板</b>：推 / 拉 / 腿三套模板，点开就能开练|<b>动作</b>：按部位归类的动作库，支持搜索和自定义|<b>统计</b>：训练组数、出勤率和部位分布自动汇总"><b>日历</b>：今天练什么、哪天真练了，一眼看清</p>
-        </div>
+            <span class="flow-no">01</span>
+            <h3>选好今天的训练</h3>
+            <p>模板中心里推 / 拉 / 腿三套模板已经排好；也可以看日历按分化计划推荐的「今日训练」，点一下就能开练。</p>
+          </li>
+          <li class="flow-step glass" data-reveal style="--i:1">
+            <div class="flow-art">
+              <figure class="phone">
+                <div class="phone-screen"><img src="/assets/img/shots/fitnote-2.webp" width="900" height="2000" alt="FitNote 训练页：记录一组并对照上次成绩" loading="lazy" decoding="async"></div>
+                <span class="phone-island" aria-hidden="true"></span>
+              </figure>
+            </div>
+            <span class="flow-no">02</span>
+            <h3>开练并记下每一组</h3>
+            <p>重量、次数自动带入上次成绩，记一组只要两步；递减、递增、暂停、复合组会根据你填的数字自动识别。</p>
+          </li>
+          <li class="flow-step glass" data-reveal style="--i:2">
+            <div class="flow-art">
+              <figure class="phone">
+                <div class="phone-screen"><img src="/assets/img/shots/fitnote-3.webp" width="900" height="2000" alt="FitNote 组间休息：玻璃表盘倒计时" loading="lazy" decoding="async"></div>
+                <span class="phone-island" aria-hidden="true"></span>
+              </figure>
+            </div>
+            <span class="flow-no">03</span>
+            <h3>组间休息交给它计时</h3>
+            <p>确认一组后自动开始倒计时，玻璃表盘上剩多少一目了然；切到后台也会用通知和提示音叫你回来。</p>
+          </li>
+          <li class="flow-step glass" data-reveal style="--i:3">
+            <div class="flow-art">
+              <figure class="phone">
+                <div class="phone-screen"><img src="/assets/img/shots/fitnote-4.webp" width="900" height="2000" alt="FitNote 训练统计：组数、出勤与部位分布" loading="lazy" decoding="async"></div>
+                <span class="phone-island" aria-hidden="true"></span>
+              </figure>
+            </div>
+            <span class="flow-no">04</span>
+            <h3>练完看统计</h3>
+            <p>训练组数、出勤率、部位分布和体重趋势自动汇总，这个月练了多少、哪块练得多，一眼看清。</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -381,6 +402,5 @@
   </footer>
 
   <script src="/assets/js/site.js" defer></script>
-  <script src="/assets/js/fitnote-demo.js" defer></script>
 </body>
 </html>

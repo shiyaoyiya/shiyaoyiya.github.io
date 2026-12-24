@@ -17,14 +17,13 @@ favicon.svg             站点图标
 assets/css/site.css     全站共用样式（含首页）
 assets/css/fitnote.css  FitNote 页专属样式
 assets/css/yizhen.css   一帧页专属样式
-assets/js/site.js       顶栏滚动态、滚动入场、首页光晕
-assets/js/fitnote-demo.js  液态玻璃底栏弹簧指示器演示
-assets/js/yizhen-demo.js   可拖动胶片轴演示
+assets/js/site.js       顶栏滚动态、滚动入场（全站唯一的 JS，约 1.2 KB）
 assets/img/shots/       实拍截图 WebP（900×2000）
-assets/img/frames/      胶片轴演示用 120 帧 WebP（640×360，来自 1080p 测试片）
 assets/img/og-*.png     分享卡片（1200×630）
 assets/img/icon-*.png   两个应用的图标
 ```
+
+两个详情页的版式一样：Hero →「上手流程」步骤带（真实截图 + 短句，纯静态）→ 功能亮点 → 数据/隐私说明 → 截图画廊 → 规格与技术 → 更新日志 → 底部 CTA。站上没有任何模拟 App 界面的控件，展示出来的都是实拍截图。
 
 ## 发新版时改哪里
 
@@ -47,14 +46,13 @@ assets/img/icon-*.png   两个应用的图标
 2. FitNote：用「备份」页的本地目录备份导入一份演示数据（4 周训练记录 + 3 套模板 + 体重曲线）。备份文件在本机其他位置，仓库里不放私人数据。
 3. 一帧：把 `D:\一帧\samples` 里的测试片推到模拟器 `/sdcard/Movies/YizhenDemo/`，用「从文件选择」精确指定片源（相册网格里部分缩略图会对应不准）。
 4. `adb exec-out screencap -p > xxx.png` 截图；注意模拟器的 x86 软件解码器播不了 8K HEVC / HDR10（预览会全黑），这两类不要放到站上。
-5. 用 Python + Pillow 把 PNG 转 WebP：宽 900、质量 82，存到 `assets/img/shots/`。
-6. 胶片轴演示帧：用 `D:\一帧\samples\1080p_h264_30.mp4` 抽 120 帧，`scale=640:-2`，WebP 质量 62，存到 `assets/img/frames/f000.webp … f119.webp`。
+5. 用 Python + Pillow 把 PNG 转 WebP：宽 900、质量 82，存到 `assets/img/shots/`。文件名沿用现有的 `fitnote-1..6.webp`、`yizhen-1..6.webp`，替换后「上手流程」步骤带、功能亮点和截图画廊会一起更新。
 
 ## 性能预算（验收线）
 
 - 零外部依赖：无 CDN、无外链字体、无统计脚本
-- 首屏（不含截图）< 150 KB；整页含图 < 2.5 MB（胶片轴 120 帧 961 KB，接近视口才装入）
-- 手写 JS 总量 < 15 KB；动效只动 `transform / opacity`
+- 首屏（不含截图）< 150 KB；整页含图 < 2.5 MB
+- JS 只有 `assets/js/site.js` 一个文件（约 1.2 KB）；动效只动 `transform / opacity`
 - 遵守 `prefers-reduced-motion`
 - 性能红线（电脑端卡顿的教训，别再引回来）：**不用 `backdrop-filter`、不给大块元素加 `filter: blur()`、不做跟随指针的 blur 光晕 rAF、不注册跨文档 View Transitions**。玻璃感用半透明渐变 + 高光描边 + 阴影表现；跨页直接原生跳转
 
