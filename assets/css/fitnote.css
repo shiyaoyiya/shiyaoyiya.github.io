@@ -117,6 +117,7 @@ body.theme-fitnote::after {
 .changelog li::before { content: ""; position: absolute; left: 2px; top: 0.68em; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
 .changelog li b { color: #0f172a; font-weight: 700; }
 .changelog-foot { margin-top: 20px; }
+.changelog-entry + .changelog-entry { margin-top: 28px; padding-top: 28px; border-top: 1px solid rgba(15, 23, 42, 0.1); }
 
 /* ---------- CTA band ---------- */
 .cta-band { padding: clamp(40px, 6vw, 76px) clamp(22px, 5vw, 60px); text-align: center; border-radius: 38px; overflow: hidden; }

@@ -33,7 +33,7 @@ assets/img/icon-*.png   两个应用的图标
 
 | 应用 | 站内下载（主） | 备用（GitHub Release） |
 | --- | --- | --- |
-| FitNote | `http://47.106.64.79:5303/apk/fitnote-v1.0.0.apk` | `https://github.com/shiyaoyiya/FitNote-Android/releases/download/v1.0.0/FitNote-v1.0.0.apk` |
+| FitNote | `http://47.106.64.79:5303/apk/fitnote-v1.2.0.apk` | `https://github.com/shiyaoyiya/FitNote-Android/releases/download/v1.2.0/FitNote-v1.2.0.apk` |
 | 一帧 | `http://47.106.64.79:5303/apk/yizhen-v1.1.0.apk` | `https://github.com/shiyaoyiya/Yizhen/releases/download/v1.1.0/yizhen-v1.1.0.apk` |
 
 服务器侧（47.106.64.79）：
@@ -41,7 +41,7 @@ assets/img/icon-*.png   两个应用的图标
 - 文件放在 `/opt/shiyaoyiya/apk/`（权限 644），与两个文件同名；`sha256sum` 必须和 GitHub Release 资产的 digest 一致。
 - nginx 在 `/etc/nginx/sites-enabled/fitnote` 的 5303 站点里加了 `location /apk/ { alias /opt/shiyaoyiya/apk/; ... }`，返回 `application/vnd.android.package-archive`，`Cache-Control: public, max-age=86400`。改完配置记得 `nginx -t && nginx -s reload`；备份文件不要留在 `sites-enabled/` 里（会被当成站点加载）。
 - 不要动 `/opt/fitnote/update/` 和 `update.json`——那是 FitNote App 内检查更新用的目录（`/fitnote/` 路径）。
-- 服务器出口带宽约 5 Mbps（实测 ~0.7 MB/s，8 MB 的包约 12 秒）；GitHub 在部分地区会慢或断流，所以两条线路都保留。
+- 服务器出口带宽约 5 Mbps（实测 ~0.7 MB/s，10 MB 的包约 15 秒）；GitHub 在部分地区会慢或断流，所以两条线路都保留。
 
 ## 发新版时改哪里
 
@@ -67,7 +67,7 @@ assets/img/icon-*.png   两个应用的图标
 3. 一帧：把 `D:\一帧\samples` 里的测试片推到模拟器 `/sdcard/Movies/YizhenDemo/`，用「从文件选择」精确指定片源（相册网格里部分缩略图会对应不准）。
 4. `adb exec-out screencap -p > xxx.png` 截图；注意模拟器的 x86 软件解码器播不了 8K HEVC / HDR10（预览会全黑），这两类不要放到站上。
 5. 用 Python + Pillow 把 PNG 转 WebP：宽 900、质量 82，存到 `assets/img/shots/`。文件名沿用现有的 `fitnote-1..6.webp`、`yizhen-1..6.webp`，替换后「上手流程」步骤带、功能亮点和截图画廊会一起更新。
-6. `fitnote-7.webp` 是统计页「部位概览」人体热力图的截图，取自 v1.1 开发版（v1.0.0 正式版还没有这个界面），站上已标注「v1.1 开发版」。等 v1.1 正式发布、正式版装上也有这张图后，把标注去掉，并把「上手流程」步骤 04 和截图画廊里的统计图换成它即可。
+6. `fitnote-7.webp` 是统计页「部位概览」人体热力图的截图，v1.2.0 正式版起已内置；「上手流程」步骤 04 与截图画廊均使用它，无需再标注开发版。
 
 ## 性能预算（验收线）
 
