@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>shiyaoyiya · 自己做的安卓小工具</title>
-  <meta name="description" content="shiyaoyiya 的安卓应用小站：离线优先的健身训练记录 FitNote，和视频原生取帧工具「一帧」。无广告、无统计，直接下载 APK。">
-  <meta name="theme-color" content="#090a0c">
+  <title>shiyaoyiya · FitNote 与一帧 · 自己写的安卓小应用</title>
+  <meta name="description" content="shiyaoyiya 的安卓应用小站：离线优先的健身训练记录 FitNote，和视频原生取帧工具「一帧」。不联网也能用，没有广告和弹窗，可以直接下载 APK。">
+  <meta name="theme-color" content="#eef4fc" id="themeColor">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://shiyaoyiya.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="shiyaoyiya">
-  <meta property="og:title" content="shiyaoyiya · 自己做的安卓小工具">
-  <meta property="og:description" content="FitNote：离线优先的健身训练记录；一帧：视频原生取帧，帧帧精准。离线优先、无广告、装上就用。">
+  <meta property="og:title" content="shiyaoyiya · FitNote 与一帧">
+  <meta property="og:description" content="FitNote：离线优先的健身训练记录；一帧：视频原生取帧，帧帧精准。都是自己写的安卓应用，可以直接下载 APK。">
   <meta property="og:url" content="https://shiyaoyiya.github.io/">
   <meta property="og:image" content="https://shiyaoyiya.github.io/assets/img/og-home.png">
   <meta property="og:image:width" content="1200">
@@ -20,143 +20,277 @@
   <meta name="twitter:image" content="https://shiyaoyiya.github.io/assets/img/og-home.png">
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
-<body class="theme-home">
+<body class="theme-home home-stage" data-app="fitnote">
   <a class="skip" href="#main">跳到正文</a>
-  <div class="dotgrid" aria-hidden="true"></div>
 
-  <header class="site-header">
+  <!-- 主题背景层：base 在下、reveal 用来做切换时的圆形扩散、decor 是各主题的装饰 -->
+  <div class="stage-bg" aria-hidden="true"></div>
+  <div class="stage-reveal" aria-hidden="true"></div>
+  <div class="stage-decor decor-fit" aria-hidden="true"></div>
+  <div class="stage-decor decor-yz" aria-hidden="true"><i class="film-edge left"></i><i class="film-edge right"></i></div>
+
+  <header class="site-header home-header">
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="shiyaoyiya 首页">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
         shiyaoyiya
       </a>
-      <nav class="nav" aria-label="主导航">
-        <a class="nav-link" href="/fitnote/">FitNote</a>
-        <a class="nav-link" href="/yizhen/">一帧</a>
-        <a class="nav-link nav-link--ext" href="https://github.com/shiyaoyiya" target="_blank" rel="noopener">
-          GitHub
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-        </a>
+      <nav class="switcher" aria-label="切换应用">
+        <button class="switch-btn" type="button" data-switch="fitnote" aria-pressed="true">
+          <img class="switch-icon" src="/assets/img/icon-fitnote.png" width="26" height="26" alt="">
+          <span class="switch-text"><b>FitNote</b><small>健身训练记录</small></span>
+        </button>
+        <button class="switch-btn" type="button" data-switch="yizhen" aria-pressed="false">
+          <img class="switch-icon" src="/assets/img/icon-yizhen.png" width="26" height="26" alt="">
+          <span class="switch-text"><b>一帧</b><small>视频原生取帧</small></span>
+        </button>
       </nav>
+      <a class="nav-link nav-link--ext home-gh" href="https://github.com/shiyaoyiya" target="_blank" rel="noopener">
+        GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-halo hero-halo--a" aria-hidden="true"></div>
-      <div class="hero-halo hero-halo--b" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <p class="hero-kicker" data-reveal><span class="pulse" aria-hidden="true"></span>ANDROID · KOTLIN · JETPACK COMPOSE</p>
-        <h1 class="hero-title" id="hero-title" data-reveal style="--i:1">shiyaoyiya</h1>
-        <p class="hero-sub" data-reveal style="--i:2">两款自己写的安卓小应用：<span class="hl">不联网也照样用</span>、<span class="hl">没有广告和弹窗</span>，<strong>装好就能上手</strong>。</p>
-        <p class="hero-note" data-reveal style="--i:3">FitNote 用来记训练，一帧用来抽视频帧；从界面、代码到打包发版，全是我一个人做的。点进去细看，或者直接把 APK 装到手机上。</p>
-        <div class="hero-actions" data-reveal style="--i:4">
-          <a class="btn btn--blue" href="#apps">看看两个应用
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0l-5-5m5 5l5-5"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="https://github.com/shiyaoyiya" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            我的 GitHub
-          </a>
+    <!-- Hero：两套文案随主题切换 -->
+    <section class="home-hero" aria-label="应用介绍">
+      <div class="wrap split">
+        <div class="home-copy only-fit">
+          <div class="home-head" data-reveal>
+            <img class="home-app-icon" src="/assets/img/icon-fitnote.png" width="88" height="88" alt="FitNote 应用图标">
+            <div>
+              <p class="kicker">主打作品 · 健身训练记录</p>
+              <h1>FitNote</h1>
+            </div>
+          </div>
+          <p class="home-tagline" data-reveal style="--i:1">把每一次训练，记成看得见的进步。</p>
+          <p class="home-desc" data-reveal style="--i:2">一款离线优先的健身训练记录应用。日历、模板、分化计划、组间休息、训练统计和身体数据放在一起，界面是统一的液态玻璃质感——打开即用，记录顺手，长期可回看。</p>
+          <div class="home-actions" data-reveal style="--i:3">
+            <a class="btn btn--blue btn--lg" href="http://47.106.64.79:5303/apk/fitnote-v1.0.0.apk" data-download="fitnote">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+              下载 APK<span class="btn-meta">v1.0.0 · 8.4 MB</span>
+            </a>
+            <a class="btn btn--ghost" href="/fitnote/">
+              完整介绍
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg>
+            </a>
+            <a class="link-arrow" href="https://github.com/shiyaoyiya/FitNote-Android/releases/download/v1.0.0/FitNote-v1.0.0.apk" target="_blank" rel="noopener">GitHub 备用下载 →</a>
+          </div>
+          <ul class="home-chips chips" data-reveal style="--i:4" aria-label="FitNote 特点">
+            <li class="chip chip--accent"><span class="chip-dot" aria-hidden="true"></span>v1.0.0 正式版</li>
+            <li class="chip">8.4 MB</li>
+            <li class="chip">Android 13+</li>
+            <li class="chip">简体中文</li>
+          </ul>
+          <p class="home-note" data-reveal style="--i:5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            <span>不登录也能完整记录和查看本地训练；登录只为云端备份、模板广场、反馈与通知。</span>
+          </p>
         </div>
-        <a class="scroll-hint" href="#apps" aria-label="向下查看两个应用">
-          <span class="scroll-hint-line" aria-hidden="true"></span>向下看
-        </a>
+
+        <div class="home-copy only-yz">
+          <div class="home-head" data-reveal>
+            <img class="home-app-icon" src="/assets/img/icon-yizhen.png" width="88" height="88" alt="一帧应用图标">
+            <div>
+              <p class="kicker">新作品 · 视频取帧工具</p>
+              <h1>一帧<span class="h1-latin" aria-hidden="true">YIZHEN</span></h1>
+            </div>
+          </div>
+          <p class="home-tagline" data-reveal style="--i:1">视频原生取帧，帧帧精准。</p>
+          <p class="home-desc" data-reveal style="--i:2">在手机上把视频拆到每一帧：拖一下胶片轴挑帧，预览窗口实时跟着帧走；选好就用 1080 或原生分辨率存成一张 JPG。从 8K 到竖屏小片，全程在这台手机上完成。</p>
+          <div class="home-actions" data-reveal style="--i:3">
+            <a class="btn btn--amber btn--lg" href="http://47.106.64.79:5303/apk/yizhen-v1.1.0.apk" data-download="yizhen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+              下载 APK<span class="btn-meta">v1.1.0 · 7.7 MB</span>
+            </a>
+            <a class="btn btn--ghost" href="/yizhen/">
+              完整介绍
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg>
+            </a>
+            <a class="link-arrow" href="https://github.com/shiyaoyiya/Yizhen/releases/download/v1.1.0/yizhen-v1.1.0.apk" target="_blank" rel="noopener">GitHub 备用下载 →</a>
+          </div>
+          <ul class="home-chips chips" data-reveal style="--i:4" aria-label="一帧特点">
+            <li class="chip chip--accent"><span class="chip-dot" aria-hidden="true"></span>v1.1.0 正式版</li>
+            <li class="chip">7.7 MB</li>
+            <li class="chip">Android 8.0+</li>
+            <li class="chip">不申请网络权限</li>
+          </ul>
+          <p class="home-note" data-reveal style="--i:5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <span>没有申请网络权限，不是「承诺不上传」，而是系统层面就没有联网的能力；界面仅简体中文。</span>
+          </p>
+        </div>
+
+        <div class="home-art" data-reveal style="--i:2">
+          <div class="phone-stack only-fit">
+            <figure class="phone ps-left" aria-label="FitNote 日历页截图">
+              <div class="phone-screen"><img src="/assets/img/shots/fitnote-1.webp" width="900" height="2000" alt="FitNote 日历页：整月训练安排" fetchpriority="high" decoding="async"></div>
+              <span class="phone-island" aria-hidden="true"></span>
+            </figure>
+            <figure class="phone ps-main" aria-label="FitNote 训练页截图">
+              <div class="phone-screen"><img src="/assets/img/shots/fitnote-2.webp" width="900" height="2000" alt="FitNote 训练页：记录一组并对比上次成绩" fetchpriority="high" decoding="async"></div>
+              <span class="phone-island" aria-hidden="true"></span>
+            </figure>
+            <figure class="phone ps-right" aria-label="FitNote 组间休息截图">
+              <div class="phone-screen"><img src="/assets/img/shots/fitnote-3.webp" width="900" height="2000" alt="FitNote 组间休息：玻璃表盘倒计时" fetchpriority="high" decoding="async"></div>
+              <span class="phone-island" aria-hidden="true"></span>
+            </figure>
+          </div>
+          <div class="phone-stack only-yz">
+            <figure class="phone ps-left" aria-label="一帧 4K 工作台截图">
+              <div class="phone-screen"><img src="/assets/img/shots/yizhen-2.webp" width="900" height="2000" alt="一帧工作台：4K 视频与胶片轴" loading="lazy" decoding="async"></div>
+              <span class="phone-island" aria-hidden="true"></span>
+            </figure>
+            <figure class="phone ps-main" aria-label="一帧保存原生档截图">
+              <div class="phone-screen"><img src="/assets/img/shots/yizhen-3.webp" width="900" height="2000" alt="一帧：定位到第 30 帧并保存原生档" loading="lazy" decoding="async"></div>
+              <span class="phone-island" aria-hidden="true"></span>
+            </figure>
+            <figure class="phone ps-right" aria-label="一帧竖屏视频截图">
+              <div class="phone-screen"><img src="/assets/img/shots/yizhen-5.webp" width="900" height="2000" alt="一帧：1080×1920 竖屏片源" loading="lazy" decoding="async"></div>
+              <span class="phone-island" aria-hidden="true"></span>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Apps -->
-    <section class="apps" id="apps" aria-labelledby="apps-title">
+    <!-- 功能亮点：编号卡片 -->
+    <section class="home-sec" aria-label="功能亮点">
       <div class="wrap">
-        <header class="sec-head" data-reveal>
-          <p class="kicker">APPS</p>
-          <h2 class="sec-title" id="apps-title">两个应用</h2>
-          <p class="sec-lead">一个管训练，一个管画面。都只有安卓版，都可以直接下载安装。</p>
+        <header class="sec-head only-fit" data-reveal>
+          <p class="kicker">HIGHLIGHTS</p>
+          <h2 class="sec-title">为每天进健身房的人而做</h2>
+          <p class="sec-lead">功能不多，但每一个都用得上。</p>
+        </header>
+        <header class="sec-head only-yz" data-reveal>
+          <p class="kicker">HIGHLIGHTS</p>
+          <h2 class="sec-title">截图救不了的画面，它来救</h2>
+          <p class="sec-lead">视频里最准的那一瞬，不该被压缩毁掉。</p>
         </header>
 
-        <div class="app-cards">
-          <!-- FitNote -->
-          <article class="app-card app-card--fitnote" data-reveal style="--i:0" aria-labelledby="card-fitnote">
-            <div class="app-card-glow" aria-hidden="true"></div>
-            <div class="app-card-body">
-              <div class="app-card-head">
-                <img class="app-icon" src="/assets/img/icon-fitnote.png" width="64" height="64" alt="FitNote 应用图标" loading="lazy">
-                <div>
-                  <h3 class="app-name" id="card-fitnote">FitNote</h3>
-                  <p class="app-tagline">离线优先的健身训练记录</p>
-                </div>
-              </div>
-              <p class="app-desc">日历、模板、分化计划、组间休息和训练统计放在一起。不登录也能完整记录，打开就能用。</p>
-              <ul class="app-tags chips" aria-label="特点">
-                <li class="chip">液态玻璃界面</li>
-                <li class="chip">组间休息计时</li>
-                <li class="chip">离线优先</li>
-              </ul>
-              <div class="app-cta">
-                <a class="btn btn--blue" href="http://47.106.64.79:5303/apk/fitnote-v1.0.0.apk" data-download="fitnote">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-                  下载 APK<span class="btn-meta">v1.0.0 · 8.4 MB</span>
-                </a>
-                <a class="link-arrow" href="/fitnote/">了解详情
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg>
-                </a>
-              </div>
-              <p class="app-req">需要 Android 13 及以上</p>
-            </div>
-            <div class="app-card-visual">
-              <figure class="phone" aria-label="FitNote 日历页面截图">
-                <div class="phone-screen"><img src="/assets/img/shots/fitnote-1.webp" width="900" height="2000" alt="FitNote 日历：一个月的训练安排和目标分化" loading="lazy" decoding="async"></div>
-                <span class="phone-island" aria-hidden="true"></span>
-              </figure>
-            </div>
+        <div class="hl-grid only-fit">
+          <article class="hl-card" data-reveal style="--i:0">
+            <span class="hl-num" aria-hidden="true">01</span>
+            <h3>训练记录</h3>
+            <p>日历用颜色区分推 / 拉 / 腿、有氧和休息日；分化计划会按最近记录推荐今天的训练。记一组只要两步，组间休息自动开始倒计时。</p>
           </article>
+          <article class="hl-card" data-reveal style="--i:1">
+            <span class="hl-num" aria-hidden="true">02</span>
+            <h3>动作库</h3>
+            <p>按身体部位分组，胸、背、腿一目了然；每个动作可以自定义部位与子部位，历史成绩和趋势随时回看。</p>
+          </article>
+          <article class="hl-card" data-reveal style="--i:2">
+            <span class="hl-num" aria-hidden="true">03</span>
+            <h3>统计 · 部位概览</h3>
+            <p>训练组数、出勤率、部位分布和体重趋势自动汇总；v1.1 开发版的统计页还加了一张正面 / 背面的人体解剖热力图。</p>
+          </article>
+        </div>
 
-          <!-- 一帧 -->
-          <article class="app-card app-card--yizhen" data-reveal style="--i:1" aria-labelledby="card-yizhen">
-            <div class="app-card-glow" aria-hidden="true"></div>
-            <div class="app-card-body">
-              <div class="app-card-head">
-                <img class="app-icon" src="/assets/img/icon-yizhen.png" width="64" height="64" alt="一帧应用图标" loading="lazy">
-                <div>
-                  <h3 class="app-name" id="card-yizhen">一帧</h3>
-                  <p class="app-tagline">视频原生取帧 · 帧帧精准</p>
-                </div>
-              </div>
-              <p class="app-desc">拖一下胶片轴，选到哪一帧就取哪一帧。从 8K 到竖屏小片，原生像素直接导出，全程离线。</p>
-              <ul class="app-tags chips" aria-label="特点">
-                <li class="chip">8K 原生输出</li>
-                <li class="chip">逐帧胶片轴</li>
-                <li class="chip">无网络权限</li>
-              </ul>
-              <div class="app-cta">
-                <a class="btn btn--amber" href="http://47.106.64.79:5303/apk/yizhen-v1.1.0.apk" data-download="yizhen">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-                  下载 APK<span class="btn-meta">v1.1.0 · 7.7 MB</span>
-                </a>
-                <a class="link-arrow" href="/yizhen/">了解详情
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg>
-                </a>
-              </div>
-              <p class="app-req">需要 Android 8.0 及以上</p>
-            </div>
-            <div class="app-card-visual">
-              <figure class="phone" aria-label="一帧 4K 工作台截图">
-                <div class="phone-screen"><img src="/assets/img/shots/yizhen-2.webp" width="900" height="2000" alt="一帧工作台：4K 视频的胶片轴与当前帧预览" loading="lazy" decoding="async"></div>
-                <span class="phone-island" aria-hidden="true"></span>
-              </figure>
-            </div>
+        <div class="hl-grid only-yz">
+          <article class="hl-card" data-reveal style="--i:0">
+            <span class="hl-num" aria-hidden="true">01</span>
+            <h3>原生分辨率</h3>
+            <p>导出的尺寸和视频本身一致：8K 到 1080 两档任选，统一 JPEG 质量 95，不被截图和转码偷走像素。</p>
+          </article>
+          <article class="hl-card" data-reveal style="--i:1">
+            <span class="hl-num" aria-hidden="true">02</span>
+            <h3>逐帧定位</h3>
+            <p>游标固定在屏幕中间，拖动胶片轴逐帧挑；双击放大到 12.0×，差一帧也能看清楚。</p>
+          </article>
+          <article class="hl-card" data-reveal style="--i:2">
+            <span class="hl-num" aria-hidden="true">03</span>
+            <h3>不截图不压缩</h3>
+            <p>直接从视频解码取帧，而不是截一张已经被压糊的屏；全程离线，连网络权限都没有申请。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Ethos -->
-    <section class="ethos" aria-labelledby="ethos-title">
+    <!-- 上手流程 -->
+    <section class="home-sec" aria-label="上手流程">
+      <div class="wrap">
+        <div class="steps-band" data-reveal>
+          <div class="only-fit">
+            <h2 class="band-title">一次训练，四步走完</h2>
+            <ol class="band-steps band-steps--4">
+              <li><div><b>选好今天的训练</b><span>模板中心里三套模板已经排好，也可以直接点日历推荐的「今日训练」。</span></div></li>
+              <li><div><b>开练并记下每一组</b><span>重量、次数自动带入上次成绩，记一组只要两步。</span></div></li>
+              <li><div><b>组间休息交给它计时</b><span>确认一组后自动倒计时，切到后台也会通知你回来。</span></div></li>
+              <li><div><b>练完看统计</b><span>训练组数、出勤率、部位分布和体重趋势自动汇总。</span></div></li>
+            </ol>
+          </div>
+          <div class="only-yz">
+            <h2 class="band-title">三步，把一帧带走</h2>
+            <ol class="band-steps">
+              <li><div><b>选一段视频</b><span>从相册或文件里挑一个视频，支持 MP4 / MOV / MKV / WebM 等格式。</span></div></li>
+              <li><div><b>拖胶片轴逐帧挑</b><span>预览、帧号和时码实时跟着走；双击放大，−1 秒 / +1 秒找最近真帧。</span></div></li>
+              <li><div><b>选档保存到相册</b><span>保存 1080 或保存 原生，JPG 存进相册 Pictures/一帧，同名自动编号。</span></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实拍截图 -->
+    <section class="home-sec" aria-label="实拍截图">
+      <div class="wrap">
+        <header class="sec-head only-fit" data-reveal>
+          <p class="kicker">SCREENSHOTS</p>
+          <h2 class="sec-title">实拍截图</h2>
+          <p class="sec-lead">全部来自 1080×2400 模拟器实拍，没有后期合成；标注「v1.1 开发版」的一张来自开发版界面。</p>
+        </header>
+        <header class="sec-head only-yz" data-reveal>
+          <p class="kicker">SCREENSHOTS</p>
+          <h2 class="sec-title">实拍截图</h2>
+          <p class="sec-lead">全部来自 1080×2400 模拟器实拍，没有后期合成。</p>
+        </header>
+
+        <div class="shots-row only-fit">
+          <figure class="shot" data-reveal style="--i:0">
+            <div class="phone"><div class="phone-screen"><img src="/assets/img/shots/fitnote-4.webp" width="900" height="2000" alt="FitNote 训练统计：组数、出勤与部位分布" loading="lazy" decoding="async"></div><span class="phone-island" aria-hidden="true"></span></div>
+            <figcaption>训练统计：组数、出勤与分布</figcaption>
+          </figure>
+          <figure class="shot" data-reveal style="--i:1">
+            <div class="phone"><div class="phone-screen"><img src="/assets/img/shots/fitnote-7.webp" width="900" height="2000" alt="FitNote 统计·部位概览：人体肌群训练量热力图（v1.1 开发版）" loading="lazy" decoding="async"></div><span class="phone-island" aria-hidden="true"></span></div>
+            <figcaption>部位概览：人体训练量热力图（v1.1 开发版）</figcaption>
+          </figure>
+          <figure class="shot" data-reveal style="--i:2">
+            <div class="phone"><div class="phone-screen"><img src="/assets/img/shots/fitnote-5.webp" width="900" height="2000" alt="FitNote 模板中心：推 / 拉 / 腿三套模板" loading="lazy" decoding="async"></div><span class="phone-island" aria-hidden="true"></span></div>
+            <figcaption>模板中心：推 / 拉 / 腿</figcaption>
+          </figure>
+          <figure class="shot" data-reveal style="--i:3">
+            <div class="phone"><div class="phone-screen"><img src="/assets/img/shots/fitnote-6.webp" width="900" height="2000" alt="FitNote 动作库：按部位分组" loading="lazy" decoding="async"></div><span class="phone-island" aria-hidden="true"></span></div>
+            <figcaption>动作库：按部位分组</figcaption>
+          </figure>
+        </div>
+
+        <div class="shots-row only-yz">
+          <figure class="shot" data-reveal style="--i:0">
+            <div class="phone"><div class="phone-screen"><img src="/assets/img/shots/yizhen-1.webp" width="900" height="2000" alt="一帧首页：选择视频" loading="lazy" decoding="async"></div><span class="phone-island" aria-hidden="true"></span></div>
+            <figcaption>首页：选一段视频</figcaption>
+          </figure>
+          <figure class="shot" data-reveal style="--i:1">
+            <div class="phone"><div class="phone-screen"><img src="/assets/img/shots/yizhen-4.webp" width="900" height="2000" alt="一帧：双击胶片轴切到 12.0× 最大倍率" loading="lazy" decoding="async"></div><span class="phone-island" aria-hidden="true"></span></div>
+            <figcaption>胶片轴：12.0× 放大挑帧</figcaption>
+          </figure>
+          <figure class="shot" data-reveal style="--i:2">
+            <div class="phone"><div class="phone-screen"><img src="/assets/img/shots/yizhen-6.webp" width="900" height="2000" alt="一帧 4K 视频工作台：F0 帧预览" loading="lazy" decoding="async"></div><span class="phone-island" aria-hidden="true"></span></div>
+            <figcaption>工作台：4K 帧预览</figcaption>
+          </figure>
+        </div>
+
+        <p class="shots-more only-fit" data-reveal><a class="link-arrow" href="/fitnote/">看 FitNote 全部截图与规格 →</a></p>
+        <p class="shots-more only-yz" data-reveal><a class="link-arrow" href="/yizhen/">看一帧全部截图与规格 →</a></p>
+      </div>
+    </section>
+
+    <!-- 共同的做法 -->
+    <section class="home-sec home-ethos" aria-label="共同的做法">
       <div class="wrap">
         <header class="sec-head" data-reveal>
           <p class="kicker">HOW</p>
-          <h2 class="sec-title" id="ethos-title">共同的做法</h2>
+          <h2 class="sec-title">共同的做法</h2>
         </header>
         <ul class="ethos-grid">
           <li class="ethos-item" data-reveal style="--i:0">
@@ -182,6 +316,23 @@
         </ul>
       </div>
     </section>
+
+    <!-- 我还做了这个：点一下原地切到另一个应用 -->
+    <section class="home-sec home-other" aria-label="另一个应用">
+      <div class="wrap">
+        <p class="other-label">我还做了这个</p>
+        <button class="other-card only-fit" type="button" data-switch="yizhen">
+          <img class="other-icon" src="/assets/img/icon-yizhen.png" width="72" height="72" alt="">
+          <span class="other-grow"><b>一帧</b><span>视频原生取帧，帧帧精准。</span></span>
+          <span class="other-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="other-card only-yz" type="button" data-switch="fitnote">
+          <img class="other-icon" src="/assets/img/icon-fitnote.png" width="72" height="72" alt="">
+          <span class="other-grow"><b>FitNote</b><span>把每一次训练，记成看得见的进步。</span></span>
+          <span class="other-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -195,7 +346,7 @@
         <a href="https://github.com/shiyaoyiya/Yizhen" target="_blank" rel="noopener">一帧仓库</a>
       </nav>
       <div class="footer-note">
-        <span>© <span data-year>2026</span> shiyaoyiya · 自己做的安卓小工具</span>
+        <span>© <span data-year>2026</span> shiyaoyiya · 自己做的安卓小应用</span>
         <span>静态托管于 GitHub Pages · 无统计 · 无追踪</span>
       </div>
     </div>
