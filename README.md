@@ -33,13 +33,13 @@ assets/img/icon-*.png   两个应用的图标
 
 | 应用 | 站内下载（主） | 备用（GitHub Release） |
 | --- | --- | --- |
-| FitNote | `http://47.106.64.79:5303/apk/fitnote-v1.2.0.apk` | `https://github.com/shiyaoyiya/FitNote-Android/releases/download/v1.2.0/FitNote-v1.2.0.apk` |
-| 一帧 | `http://47.106.64.79:5303/apk/yizhen-v1.1.0.apk` | `https://github.com/shiyaoyiya/Yizhen/releases/download/v1.1.0/yizhen-v1.1.0.apk` |
+| FitNote | `http://47.106.64.79:814/apk/fitnote-v1.2.0.apk` | `https://github.com/shiyaoyiya/FitNote-Android/releases/download/v1.2.0/FitNote-v1.2.0.apk` |
+| 一帧 | `http://47.106.64.79:814/apk/yizhen-v1.1.0.apk` | `https://github.com/shiyaoyiya/Yizhen/releases/download/v1.1.0/yizhen-v1.1.0.apk` |
 
 服务器侧（47.106.64.79）：
 
 - 文件放在 `/opt/shiyaoyiya/apk/`（权限 644），与两个文件同名；`sha256sum` 必须和 GitHub Release 资产的 digest 一致。
-- nginx 在 `/etc/nginx/sites-enabled/fitnote` 的 5303 站点里加了 `location /apk/ { alias /opt/shiyaoyiya/apk/; ... }`，返回 `application/vnd.android.package-archive`，`Cache-Control: public, max-age=86400`。改完配置记得 `nginx -t && nginx -s reload`；备份文件不要留在 `sites-enabled/` 里（会被当成站点加载）。
+- nginx 在 `/etc/nginx/sites-enabled/fitnote-android` 的 814 站点里加了 `location /apk/ { alias /opt/shiyaoyiya/apk/; ... }`，返回 `application/vnd.android.package-archive`，`Cache-Control: public, max-age=86400`。改完配置记得 `nginx -t && nginx -s reload`；备份文件不要留在 `sites-enabled/` 里（会被当成站点加载）。旧 5303 站点的同路径配置保留作兼容，但站内链接统一走 814。
 - 不要动 `/opt/fitnote/update/` 和 `update.json`——那是 FitNote App 内检查更新用的目录（`/fitnote/` 路径）。
 - 服务器出口带宽约 5 Mbps（实测 ~0.7 MB/s，10 MB 的包约 15 秒）；GitHub 在部分地区会慢或断流，所以两条线路都保留。
 
