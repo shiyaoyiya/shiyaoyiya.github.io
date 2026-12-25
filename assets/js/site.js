@@ -74,7 +74,16 @@ if (body.classList.contains('home-stage')) {
     if (themeColor) themeColor.setAttribute('content', THEME_COLOR[app]);
   };
 
+  var pendingIcon = null;
+  var restoreIcon = function () {
+    if (pendingIcon) {
+      pendingIcon.style.visibility = '';
+      pendingIcon = null;
+    }
+  };
+
   var flyIcon = function (sourceIcon, app, fromRect) {
+    restoreIcon();
     if (!sourceIcon || reduceMotion.matches || !sourceIcon.getBoundingClientRect) return;
     var targetIcon = doc.querySelector('.home-copy.only-' + (app === 'fitnote' ? 'fit' : 'yz') + ' .home-app-icon');
     if (!targetIcon) return;
@@ -97,6 +106,9 @@ if (body.classList.contains('home-stage')) {
     clone.style.height = from.height + 'px';
     /* 以左上角为缩放原点，否则按中心缩放会让落点偏移 (目标尺寸 - 源尺寸) / 2 */
     clone.style.transformOrigin = '0 0';
+    /* 落位前 Hero 图标位保持空白，等克隆飞到位再把它显出来 */
+    targetIcon.style.visibility = 'hidden';
+    pendingIcon = targetIcon;
     doc.body.appendChild(clone);
     var dx = to.left - from.left;
     var dy = to.top - from.top;
@@ -106,10 +118,16 @@ if (body.classList.contains('home-stage')) {
       { transform: 'translate(0, 0) scale(1)', borderRadius: csFrom.borderRadius || '8px' },
       { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scale + ')', borderRadius: csTo.borderRadius || '24px' }
     ], { duration: duration, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
-    var clean = function () { if (clone.parentNode) clone.parentNode.removeChild(clone); };
-    anim.onfinish = clean;
-    anim.oncancel = clean;
-    setTimeout(clean, duration + 200);
+    var settled = false;
+    var land = function () {
+      if (settled) return;
+      settled = true;
+      if (pendingIcon === targetIcon) restoreIcon();
+      if (clone.parentNode) clone.parentNode.removeChild(clone);
+    };
+    anim.onfinish = land;
+    anim.oncancel = function () { if (!settled) { settled = true; restoreIcon(); if (clone.parentNode) clone.parentNode.removeChild(clone); } };
+    setTimeout(land, duration + 200);
   };
 
   var restagger = function (app) {
