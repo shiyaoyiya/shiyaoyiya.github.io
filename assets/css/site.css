@@ -434,8 +434,8 @@ body.home-stage[data-app="fitnote"] .decor-fit, body.home-stage[data-app="yizhen
 .other-arrow { flex: none; font-size: 24px; font-weight: 800; color: var(--accent); transition: transform 0.2s var(--ease); }
 .other-card:hover .other-arrow { transform: translateX(4px); }
 
-/* 切主题时从顶栏飞向 Hero 的应用图标 */
-.fly-clone { position: fixed; z-index: 80; margin: 0; pointer-events: none; border-radius: 22px; box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.45); }
+/* 切主题时从顶栏飞向 Hero 的应用图标（落位时与 .home-app-icon 的阴影一致，替换时不跳） */
+.fly-clone { position: fixed; z-index: 80; margin: 0; pointer-events: none; border-radius: 22px; box-shadow: 0 16px 34px -16px rgba(15, 23, 42, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.14); will-change: transform; }
 
 /* ==========================================================================
    404
