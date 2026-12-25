@@ -168,5 +168,17 @@ if (body.classList.contains('home-stage')) {
   syncSwitch(current);
   if (stageBg) stageBg.style.background = BG[current];
   if (themeColor) themeColor.setAttribute('content', THEME_COLOR[current]);
+
+  /* 首屏加载完、空闲时预取另一主题的懒加载截图，第一次切换不空屏 */
+  var warm = function () {
+    var other = current === 'fitnote' ? '.only-yz' : '.only-fit';
+    var imgs = doc.querySelectorAll(other + ' img[loading="lazy"]');
+    for (var i = 0; i < imgs.length; i++) {
+      var pre = new Image();
+      pre.src = imgs[i].getAttribute('src');
+    }
+  };
+  if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 2500 });
+  else window.addEventListener('load', function () { setTimeout(warm, 1200); });
 }
 })();
