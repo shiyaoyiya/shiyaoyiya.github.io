@@ -33,7 +33,7 @@ assets/img/icon-*.png   两个应用的图标
 
 | 应用 | 站内下载（主） | 备用（GitHub Release） |
 | --- | --- | --- |
-| FitNote | `http://47.106.64.79:814/apk/fitnote-v1.2.0.apk` | `https://github.com/shiyaoyiya/FitNote-Android/releases/download/v1.2.0/FitNote-v1.2.0.apk` |
+| FitNote | `http://47.106.64.79:814/apk/fitnote-v1.2.2.apk` | `https://github.com/shiyaoyiya/FitNote-Android/releases/download/v1.2.2/FitNote-v1.2.2.apk` |
 | 一帧 | `http://47.106.64.79:814/apk/yizhen-v1.1.0.apk` | `https://github.com/shiyaoyiya/Yizhen/releases/download/v1.1.0/yizhen-v1.1.0.apk` |
 
 服务器侧（47.106.64.79）：
